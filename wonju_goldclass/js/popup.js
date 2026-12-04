@@ -1,5 +1,30 @@
 document.addEventListener("DOMContentLoaded", function () {
 
+
+
+
+    const eventPopup = document.querySelector("#eventPopup");
+
+    if (eventPopup) {
+        eventPopup.showModal();
+        eventPopup.focus({ preventScroll: true });
+
+        eventPopup.addEventListener("click", function (event) {
+            if (event.target === eventPopup) {
+                const bounds = eventPopup.getBoundingClientRect();
+
+                if (event.clientX < bounds.left ||
+                    event.clientX > bounds.right ||
+                    event.clientY < bounds.top ||
+                    event.clientY > bounds.bottom) {
+                    eventPopup.close();
+                }
+            }
+        });
+    }
+
+
+
     // 무료예약상담 버튼 누르면 폼으로 이동
     const reserveForm = document.querySelector("#section5");
     const heroReserveBtn = document.querySelector("#heroReserveBtn");

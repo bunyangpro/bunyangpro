@@ -1,3 +1,68 @@
+.event-popup {
+  position: fixed;
+  inset: 0;
+  width: min(390px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  outline: none;
+  overflow-y: auto;
+  background: #fff;
+}
+
+.event-popup::backdrop {
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.event-popup img {
+  width: 100%;
+  height: auto;
+}
+
+.event-popup form {
+  position: sticky;
+  bottom: 0;
+}
+
+.event-popup button {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  background: #222;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.event-popup .event-popup-close {
+  top: 0;
+  bottom: auto;
+  height: 0;
+  z-index: 1;
+}
+
+.event-popup-close button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.8);
+  font-size: 32px;
+  line-height: 1;
+}
+
+.event-popup-close button:focus,
+.event-popup-close button:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+
 * {
   margin: 0;
   padding: 0;
