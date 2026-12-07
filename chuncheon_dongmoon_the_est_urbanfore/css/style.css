@@ -94,8 +94,23 @@ a {
 /* 전화번호 */
 
 .header-phone {
-  width: 40px;
+  width: auto;
   height: 40px;
+}
+
+.header-tel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  white-space: nowrap;
+  font-size: 18px;
+}
+
+.header-tel img {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
 }
 
 .header-tel {
