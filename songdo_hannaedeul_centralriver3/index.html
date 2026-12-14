@@ -745,6 +745,41 @@
         </div>
 
     </div>
-    
+
+
+    <!-- 네이버 공통 스크립트 -->
+    <script src="https://wcs.naver.net/wcslog.js"></script>
+    <script>
+    window.wcs_add = window.wcs_add || {};
+    window.wcs_add["wa"] = "s_1b72c1992464";
+
+    if (window.wcs) {
+    wcs.inflow();
+    wcs_do();
+    }
+
+    // 버튼 동작 1회당 전환 이벤트 1회 전송
+    function trackNaverConversion() {
+    if (window.wcs && typeof wcs.trans === "function") {
+        wcs.trans({ type: "custom001" });
+    }
+    }
+
+    // 상단·하단 전화 버튼 모두 적용
+    document.querySelectorAll('a[href^="tel:"]').forEach(function (link) {
+    link.addEventListener("click", function () {
+        trackNaverConversion();
+    });
+    });
+
+    // 제출하기: 필수 입력값 검사를 통과한 제출 시 적용
+    document.querySelectorAll('form[id="reserveForm"]').forEach(function (form) {
+    form.addEventListener("submit", function () {
+        trackNaverConversion();
+    });
+    });
+    </script>
+        
+
 </body>
 </html>
