@@ -2311,3 +2311,10 @@ html.reveal-ready
     line-height: 2;
     font-weight: 400;
 }
+
+/* 상단 로고 */
+.site-header .logo img {
+    max-height: 40px;
+    object-fit: contain;
+    object-position: left center;
+}
