@@ -53,8 +53,9 @@ a {
 .site-header {
   position: fixed;
   top: 0;
-  left: 50%;
-  transform: translateX(-50%);
+  left: 0;
+  right: 0;
+  margin-inline: auto;
   width: 100%;
   max-width: 390px;
   padding: 14px 0;
@@ -63,6 +64,27 @@ a {
   transition:
     background 0.3s ease,
     box-shadow 0.3s ease;
+}
+
+/* 소수 배율에서 고정 헤더의 반투명 경계 보정 */
+@media not ((resolution: 1dppx) or (resolution: 2dppx) or (resolution: 3dppx) or (resolution: 4dppx)) {
+  .site-header::before,
+  .site-header::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    width: 2px;
+    background: inherit;
+    pointer-events: none;
+  }
+  .site-header::before { left: -1px; }
+  .site-header::after { right: -1px; }
+}
+@media (resolution < 1dppx) {
+  .site-header::before,
+  .site-header::after { width: 3px; }
+  .site-header::before { left: -2px; }
+  .site-header::after { right: -2px; }
 }
 
 /* 내부 정렬 */
@@ -1579,15 +1601,6 @@ footer p a {
   font-size: 18px;
   margin-left: 3px;
 }
-footer .ad-box {
-  margin-bottom: 30px;
-  font-size: 13px;
-}
-
-footer .ad-box .ad-address span {
-  line-height: 1.4;
-}
-
 .footer-box > p:last-child {
   font-size: 12px;
 }
@@ -1785,15 +1798,6 @@ footer p a {
   font-size: 18px;
   margin-left: 3px;
 }
-footer .ad-box {
-  margin-bottom: 30px;
-  font-size: 13px;
-}
-
-footer .ad-box .ad-address span {
-  line-height: 1.4;
-}
-
 .footer-call{
     margin:24px 0 14px;
 
@@ -2198,8 +2202,31 @@ html.reveal-ready
 }
 
 /* 타입별 평면도 정보 */
-.tab-content {
+.unit-stack {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
     container-type: inline-size;
+}
+
+.unit-stack > .tab-content {
+    display: contents;
+}
+
+.unit-stack > .tab-content:not(.active) {
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.unit-stack > .tab-content > img {
+    grid-area: 1/1;
+    align-self: center;
+    width: 100%;
+    height: auto;
+}
+
+.unit-stack > .tab-content > .unit-info {
+    grid-area: 2/1;
+    min-width: 0;
 }
 
 .unit-info {
@@ -2310,4 +2337,49 @@ html.reveal-ready
     white-space: pre-line;
     line-height: 2;
     font-weight: 400;
+}
+
+/* 하단 회사 정보 */
+.footer-info {
+    font-size: 13px;
+    line-height: 1.65;
+    margin: -.325em 0 calc(30px - .325em);
+    overflow-wrap: anywhere;
+}
+
+/* 로고 크기 및 흰색 전환 */
+.site-header .logo {
+    min-width: 0;
+    max-width: 55%;
+}
+
+.site-header .logo img,
+.project-intro-logo img,
+.logo-box img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+}
+
+.site-header .logo img {
+    width: 100%;
+    max-height: 40px;
+    object-position: left center;
+}
+
+.project-intro-logo img {
+    width: 100%;
+    max-height: 60px;
+}
+
+.logo-box img {
+    width: 100px;
+    max-height: 48px;
+}
+
+.site-header:not(.scrolled) .logo img,
+.logo-box img {
+    filter: brightness(0) invert(1);
 }
